@@ -1,0 +1,4 @@
+import {NavLink,Outlet,useNavigate} from 'react-router-dom';
+import {ClipboardList,Utensils,Settings,QrCode,LogOut} from 'lucide-react';
+const links=[['/admin/dashboard','Live Orders',ClipboardList],['/admin/menu','Menu Management',Utensils],['/admin/settings','Restaurant Settings',Settings],['/admin/qr','QR Code',QrCode]];
+export default function AdminLayout(){const nav=useNavigate();function logout(){localStorage.removeItem('samadhan_admin_token');nav('/admin/login')}return <div className="admin-app"><aside className="admin-side"><div className="admin-brand"><b>HS</b><span>HOTEL SAMADHAN<small>Owner Console</small></span></div><nav>{links.map(([to,label,Icon])=><NavLink key={to} to={to} className={({isActive})=>isActive?'active':''}><Icon size={19}/><span>{label}</span></NavLink>)}</nav><button onClick={logout}><LogOut size={19}/><span>Logout</span></button></aside><div className="admin-content"><Outlet/></div></div>}

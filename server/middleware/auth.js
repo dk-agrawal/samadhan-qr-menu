@@ -1,0 +1,2 @@
+const jwt=require('jsonwebtoken'); const AdminUser=require('../models/AdminUser'); const AppError=require('../utils/AppError');
+module.exports=async function(req,res,next){try{const h=req.headers.authorization||''; if(!h.startsWith('Bearer ')) throw new AppError('Authentication required',401); const p=jwt.verify(h.slice(7),process.env.JWT_SECRET); const u=await AdminUser.findById(p.sub); if(!u||!u.isActive) throw new AppError('Authentication required',401); req.admin=u; next();}catch(e){next(e.statusCode?e:new AppError('Authentication required',401));}}

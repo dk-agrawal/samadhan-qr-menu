@@ -1,0 +1,11 @@
+const r=require('express').Router();
+const rateLimit=require('express-rate-limit');
+const c=require('../controllers/adminController');
+const m=require('../controllers/adminManagementController');
+const auth=require('../middleware/auth');
+const owner=require('../middleware/requireOwner');
+r.post('/auth/login',rateLimit({windowMs:15*60*1000,max:10,standardHeaders:true,legacyHeaders:false}),c.login);
+r.get('/dashboard',auth,c.dashboard); r.get('/orders',auth,c.orders); r.patch('/orders/:id/status',auth,c.status);
+r.get('/menu',auth,m.menu); r.post('/menu',auth,owner,m.createMenu); r.patch('/menu/:id',auth,owner,m.updateMenu); r.delete('/menu/:id',auth,owner,m.archiveMenu);
+r.get('/restaurant',auth,m.restaurant); r.patch('/restaurant',auth,owner,m.updateRestaurant); r.get('/qr',auth,m.qr);
+module.exports=r;
